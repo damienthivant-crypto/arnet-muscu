@@ -37,6 +37,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,11,13,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:19px;letter-spacing:.06em}
 .brand i{width:18px;height:18px;border-radius:50%;background:var(--acc);box-shadow:inset 0 0 0 5px #0b0b0d,inset 0 0 0 6px var(--acc)}
+.hr{display:flex;align-items:center;gap:6px}
+.gear{width:40px;height:40px;margin-right:-10px;border-radius:12px;display:grid;place-items:center;color:var(--mut)}
+.gear svg{width:22px;height:22px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--s2);border-radius:16px;padding:12px 14px;margin-top:10px;text-align:left;width:100%}
+.setrow b{display:block;font-weight:600}.setrow small{color:var(--mut);font-size:13px}
+.tg{width:52px;height:32px;border-radius:999px;background:#48484a;position:relative;flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg[aria-checked=true]{background:var(--up)}.tg[aria-checked=true]::after{transform:translateX(20px)}
+.sl2{font-family:var(--disp);font-stretch:68%;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 2px 0}
 #sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
 #sync::before{content:"";width:7px;height:7px;border-radius:50%;background:#48484a}
 #sync.ok::before{background:var(--up)}#sync.err::before{background:var(--down)}#sync.loc::before{background:#ffcc00}
@@ -46,7 +55,7 @@ main{flex:1;padding:4px 16px 28px}
 .sub::first-letter{text-transform:uppercase}
 </style>
 <div class="shell" id="shell">
-<header class="bar"><span class="brand"><i></i>CARNET</span><span id="sync">Connexion…</span></header>
+<header class="bar"><span class="brand"><i></i>CARNET</span><span class="hr"><span id="sync">Connexion…</span><button class="gear" data-a="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></header>
 
 <style>
 .pcard{position:relative;background:var(--s1);border-radius:26px;padding:18px;margin-bottom:12px;overflow:hidden}
@@ -663,8 +672,14 @@ const A={
   rest(){startRest()},
   restMinus(){rest.end-=15000;tick()},restPlus(){rest.end+=15000;rest.done=false;$('#rest').classList.remove('done');tick()},
   restStop(){stopRest()},
-  restDur(){openModal(`<h3>Temps de repos</h3><p class="mut">Durée par défaut lancée après chaque série.</p><div class="durs">${[45,60,90,120,150,180,240,300].map(s=>`<button data-a="setDur" data-s="${s}" aria-pressed="${s===rest.dur}">${s<60?s+' s':Math.floor(s/60)+(s%60?':'+String(s%60).padStart(2,'0'):' min')}</button>`).join('')}</div><div class="mb" style="grid-template-columns:1fr"><button class="btn sec" id="mNo">Fermer</button></div>`);$('#mNo').onclick=()=>closeModal()},
-  setDur(d){rest.dur=+d.s;try{localStorage.setItem('muscu-rest',d.s)}catch(e){}closeModal();if(rest.end&&!rest.done){rest.end=Date.now()+rest.dur*1000;tick()}toast('Repos : '+fmtT(rest.dur))},
+  restDur(){A.settings()},
+  _oldDur(){openModal(`<h3>Temps de repos</h3><p class="mut">Durée par défaut lancée après chaque série.</p><div class="durs">${[45,60,90,120,150,180,240,300].map(s=>`<button data-a="setDur" data-s="${s}" aria-pressed="${s===rest.dur}">${s<60?s+' s':Math.floor(s/60)+(s%60?':'+String(s%60).padStart(2,'0'):' min')}</button>`).join('')}</div><div class="mb" style="grid-template-columns:1fr"><button class="btn sec" id="mNo">Fermer</button></div>`);$('#mNo').onclick=()=>closeModal()},
+  settings(){const durs=[30,45,60,75,90,120,150,180,240,300];
+    openModal(`<h3>Réglages</h3><div class="sl2">Temps de repos par défaut</div><div class="durs" id="durs">${durs.map(s=>`<button data-a="setDur" data-s="${s}" aria-pressed="${s===rest.dur}">${fmtL(s)}</button>`).join('')}</div>
+    <button class="setrow" data-a="togAuto" role="switch" aria-checked="${rest.auto}"><span><b>Lancer le minuteur tout seul</b><small>Dès qu’une série est remplie</small></span><span class="tg" aria-checked="${rest.auto}"></span></button>
+    <div class="mb" style="grid-template-columns:1fr"><button class="btn" id="mNo">Terminé</button></div>`);$('#mNo').onclick=()=>closeModal()},
+  setDur(d){rest.dur=+d.s;try{localStorage.setItem('muscu-rest',d.s)}catch(e){}modal.querySelectorAll('#durs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===d.s));if(rest.end&&!rest.done){rest.end=Date.now()+rest.dur*1000;tick()}toast('Repos par défaut : '+fmtL(rest.dur))},
+  togAuto(d,b){rest.auto=!rest.auto;try{localStorage.setItem('muscu-rest-auto',rest.auto?'1':'0')}catch(e){}b.setAttribute('aria-checked',rest.auto);b.querySelector('.tg').setAttribute('aria-checked',rest.auto)},
   per(d){view.per=d.p;try{localStorage.setItem('muscu-view',JSON.stringify(view))}catch(e){}render()},
   async exportJson(){const ok=await deliver('carnet-muscu-'+today()+'.json',JSON.stringify({app:'carnet-muscu',version:1,exported:today(),exercises:S.ex,templates:S.tpl,sessions:S.ses},null,1),'application/json');if(ok){try{localStorage.setItem('muscu-backup',String(Date.now()))}catch(e){}keep(()=>render())}},
   exportCsv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const L=['date;seance;exercice;serie;palier;reps;poids_kg'];
@@ -720,8 +735,9 @@ async function doSwap(ii,nid){
 }
 
 /* ---------- Minuteur de repos ---------- */
-const rest={dur:90,end:0,iv:null,done:false,doneAt:0};
-try{const v=+localStorage.getItem('muscu-rest');if(v)rest.dur=v}catch(e){}
+const rest={dur:90,end:0,iv:null,done:false,doneAt:0,auto:true};
+try{const v=+localStorage.getItem('muscu-rest');if(v)rest.dur=v;if(localStorage.getItem('muscu-rest-auto')==='0')rest.auto=false}catch(e){}
+const fmtL=s=>s<60?s+' s':Math.floor(s/60)+(s%60?':'+String(s%60).padStart(2,'0'):' min');
 const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 let actx=null;
 function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
@@ -743,7 +759,7 @@ const restStarted=new Set();
 document.addEventListener('change',e=>{const t=e.target;if(!/^[rw]$/.test(t.dataset?.in||'')||view.v!=='session')return;
   const s=S.ses[view.id],st=s?.items[+t.dataset.ii]?.sets[+t.dataset.si];if(!st)return;
   const key=view.id+'|'+t.dataset.ii+'|'+t.dataset.si+'|'+st.length;
-  if(+t.dataset.pi===st.length-1&&st.every(vp)&&!restStarted.has(key)){restStarted.add(key);startRest()}});
+  if(rest.auto&&+t.dataset.pi===st.length-1&&st.every(vp)&&!restStarted.has(key)){restStarted.add(key);startRest()}});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const fn=A[b.dataset.a];if(fn){e.preventDefault();fn(b.dataset,b)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='addex')return;e.preventDefault();const n=$('#exname').value.trim();if(!n)return;
