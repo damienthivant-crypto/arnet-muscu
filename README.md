@@ -6,6 +6,9 @@ Application web de suivi des séances de musculation, pensée pour le téléphon
 - Saisie des séries reps × kg, **dégressives** comprises (paliers enchaînés)
 - Valeurs de la dernière fois affichées, verdict de progression ▲ / = / ▼
 - Historique, courbes (charge max, 1RM estimé, volume), records
+- Bouton **Remplacer** quand une machine est prise, avec mémoire des remplaçants habituels
+- Note de ressenti par exercice, rappelée à la séance suivante
+- Minuteur de repos automatique avec bip
 - Fonctionne hors ligne, installable sur l'écran d'accueil
 - Export / import JSON et CSV
 

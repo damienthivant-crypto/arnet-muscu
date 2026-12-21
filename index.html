@@ -146,6 +146,39 @@ main{flex:1;padding:4px 16px 28px}
 .note{width:100%;min-height:90px;border-radius:20px;border:0;background:var(--s1);padding:14px 16px;font-size:16px;resize:vertical}
 .note:focus{outline:2px solid var(--acc)}
 .endbar{margin-top:16px}
+.exh .nmw{flex:1}
+.from{display:block;margin-top:5px;font-size:12.5px;color:var(--mut)}
+.swap{height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;font-weight:700;flex:none}
+.feel{width:100%;height:46px;border-radius:14px;border:0;background:var(--s2);padding:0 14px;font-size:15px;margin:2px 0 8px}
+.feel:focus{outline:2px solid var(--c)}
+.feel::placeholder{color:#66666c}
+.pnote{margin:2px 2px 10px;padding:8px 12px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:0 12px 12px 0;font-size:13.5px;color:#e5e5ea}
+.pnote span{display:block;font-size:11.5px;color:var(--mut);margin-bottom:2px}
+.rst{color:var(--ink)}
+.favs{display:grid;gap:8px;margin:4px 0 14px}
+.fav{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 16px;border-radius:16px;background:color-mix(in srgb,var(--acc) 18%,var(--s2));font-weight:700;text-align:left}
+.fav small{color:#9fb6ff;font-weight:600}
+.pl button.opt{display:flex;align-items:center;width:100%;min-height:50px;padding:0 16px;border-top:1px solid var(--line);font-weight:500;text-align:left}
+.bk{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(255,204,0,.16),var(--s1) 70%);border-radius:20px;padding:14px 14px 14px 16px;margin-bottom:14px}
+.bk div{flex:1}.bk b{display:block}.bk span{font-size:13px;color:var(--mut)}
+.bk .btn{height:42px;padding:0 14px;font-size:14px;background:#ffcc00;color:#111}
+#rest{margin:0 0 8px;border-radius:20px;background:#1e1e22;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.5);overflow:hidden;position:relative}
+#rest .rbar{position:absolute;left:0;top:0;bottom:0;background:rgba(47,107,255,.25);transition:width .25s linear}
+#rest .row{position:relative;display:flex;align-items:center;gap:6px;height:60px;padding:0 8px 0 16px}
+#rest .lbl{flex:1;display:flex;align-items:baseline;gap:8px;text-align:left;color:var(--ink)}
+#rest .lbl b{font-family:var(--disp);font-stretch:80%;font-weight:900;font-size:32px;font-variant-numeric:tabular-nums}
+#rest .lbl small{color:var(--mut);font-size:12px}
+#rest .rb{height:40px;min-width:46px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px}
+#rest.done{background:var(--up);animation:flash 1s ease-in-out 3}
+#rest.done .lbl b,#rest.done .lbl small{color:#03210f}
+#rest.done .lbl{flex-direction:column;gap:0}
+#rest.done .lbl b{font-size:28px;white-space:nowrap}
+#rest.done .rb{background:rgba(0,0,0,.15);color:#03210f}
+#rest.done .row{height:84px}
+@keyframes flash{50%{filter:brightness(1.35)}}
+.durs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.durs button{height:52px;border-radius:14px;background:var(--s2);font-weight:700}
+.durs button[aria-pressed=true]{background:var(--acc);color:#fff}
 .endbar .go{box-shadow:0 12px 30px rgba(0,0,0,.5)}
 </style>
 
@@ -212,12 +245,12 @@ main{flex:1;padding:4px 16px 28px}
 <style>
 .tabs{position:sticky;bottom:0;z-index:7;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
 .tabs nav{display:grid;grid-template-columns:repeat(4,1fr);height:68px;border-radius:24px;background:rgba(30,30,34,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.5)}
-.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#7c7c82}
-.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tabs button[aria-current=page]{color:var(--ink)}
-.tabs button[aria-current=page] svg{stroke:var(--acc)}
+.tabs nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#7c7c82}
+.tabs nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs nav button[aria-current=page]{color:var(--ink)}
+.tabs nav button[aria-current=page] svg{stroke:var(--acc)}
 </style>
-<div class="tabs"><nav aria-label="Navigation">
+<div class="tabs"><div id="rest" hidden></div><nav aria-label="Navigation">
 <button data-a="go" data-v="seances"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Séances</button>
 <button data-a="go" data-v="exos"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Exercices</button>
 <button data-a="go" data-v="hist"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg>Historique</button>
@@ -359,7 +392,7 @@ function prevFor(s,exId,sid){
     if(o.id===sid)continue;
     if(o.date>s.date||(o.date===s.date&&(o.createdAt||0)>=(s.createdAt||0)))continue;
     const it=(o.items||[]).find(i=>i.exId===exId);
-    if(it&&topOf(it.sets))return{date:o.date,sets:it.sets.map(st=>st.filter(vp)).filter(st=>st.length)};
+    if(it&&topOf(it.sets))return{date:o.date,feel:it.feel||'',sets:it.sets.map(st=>st.filter(vp)).filter(st=>st.length)};
   }
   return null;
 }
@@ -385,7 +418,7 @@ function verdictHTML(s,it,sid){
 function setView(v,id,extra){view={v,id,...(extra||{})};try{localStorage.setItem('muscu-view',JSON.stringify(view))}catch(e){}render();shell.scrollTo(0,0)}
 function render(){
   const tab={tpl:'seances',session:view.from||'seances'}[view.v]||view.v;
-  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.v===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('.tabs nav button').forEach(b=>{if(b.dataset.v===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const V={seances:vSeances,tpl:vTpl,session:vSession,exos:vExos,hist:vHist,prog:vProg}[view.v]||vSeances;
   app.innerHTML=V();
   if(view.v==='tpl')mountSort();
@@ -398,6 +431,8 @@ function vSeances(){
   const thisW=ses.filter(s=>pd(s.date)>=wk),volW=thisW.reduce((a,s)=>a+(s.items||[]).reduce((x,it)=>x+volOf(it.sets),0),0);
   let h=`<h1 class="lt">Séances</h1><p class="sub">${esc(fdate(td))}</p>`;
   if(ses.length)h+=`<div class="week"><div><b>${thisW.length}</b><span>séance${thisW.length>1?'s':''} cette semaine</span></div><div><b>${volW>=1000?f(Math.round(volW/100)/10)+' t':f(Math.round(volW))+' kg'}</b><span>soulevés cette semaine</span></div></div>`;
+  const lb=lastBk();
+  if(local&&ses.length>=2&&Date.now()-lb>7*864e5)h+=`<div class="bk"><div><b>Pensez à sauvegarder</b><span>${lb?'Dernière sauvegarde '+esc(ago(new Date(lb).toISOString().slice(0,10))):'Aucune sauvegarde pour l’instant'}</span></div><button class="btn" data-a="exportJson">Sauvegarder</button></div>`;
   if(!tpls.length)h+=`<div class="empty"><h3>Première étape</h3><p>Ajoutez vos exercices dans l’onglet Exercices, puis créez votre Séance 1 ici.</p></div>`;
   h+=tpls.map(([id,t])=>{
     const names=(t.exIds||[]).map(x=>S.ex[x]?.name).filter(Boolean);
@@ -446,10 +481,12 @@ function exCard(s,it,ii,sid){
     const ps=pv?.sets[si];
     const pals=st.map((p,pi)=>{const pp=ps?.[pi];const at=`data-ii="${ii}" data-si="${si}" data-pi="${pi}"`;
       return `<div class="pal${pi?' drop':''}">${pi?'<span class="dar">↳</span>':''}<label class="nf"><input inputmode="numeric" enterkeyhint="next" data-in="r" ${at} value="${p.r??''}" placeholder="${pp?f(pp.r):'–'}" aria-label="Répétitions"><span>reps</span></label><span class="tx">×</span><label class="nf"><input inputmode="decimal" enterkeyhint="next" data-in="w" ${at} value="${p.w==null?'':f(p.w)}" placeholder="${pp?f(pp.w):'–'}" aria-label="Poids en kg"><span>kg</span></label>${pi?`<button class="ib" data-a="rmPal" ${at} aria-label="Retirer ce palier">${IC.x}</button>`:''}</div>`}).join('');
-    return `<div class="set"><div class="stop"><span class="sl">Série ${si+1}${st.length>1?' · dégressive':''}</span>${ps?`<button class="chipb" data-a="same" data-ii="${ii}" data-si="${si}">= Idem</button>`:''}</div>${pals}<div class="sbot"><button class="addp" data-a="addPal" data-ii="${ii}" data-si="${si}">+ Palier dégressif</button><button class="rms" data-a="rmSet" data-ii="${ii}" data-si="${si}">Retirer</button></div></div>`}).join('');
-  return `<article class="exc"><div class="exh"><span class="idx">${String(ii+1).padStart(2,'0')}</span><h3>${esc(exName(it.exId,it.name))}</h3><button class="ib" data-a="rmItem" data-ii="${ii}" aria-label="Retirer l’exercice">${IC.x}</button></div>
+    return `<div class="set"><div class="stop"><span class="sl">Série ${si+1}${st.length>1?' · dégressive':''}</span>${ps?`<button class="chipb" data-a="same" data-ii="${ii}" data-si="${si}">= Idem</button>`:''}</div>${pals}<div class="sbot"><button class="addp" data-a="addPal" data-ii="${ii}" data-si="${si}">+ Palier dégressif</button><button class="rst" data-a="rest">⏱ Repos</button><button class="rms" data-a="rmSet" data-ii="${ii}" data-si="${si}">Retirer</button></div></div>`}).join('');
+  return `<article class="exc"><div class="exh"><span class="idx">${String(ii+1).padStart(2,'0')}</span><div class="nmw"><h3>${esc(exName(it.exId,it.name))}</h3>${it.from?`<small class="from">À la place de ${esc(exName(it.from,it.fromName))}</small>`:''}</div><button class="swap" data-a="swap" data-ii="${ii}">Remplacer</button><button class="ib" data-a="rmItem" data-ii="${ii}" aria-label="Retirer l’exercice">${IC.x}</button></div>
+  ${pv&&pv.feel?`<p class="pnote"><span>Votre note du ${esc(sdate(pv.date))}</span>${esc(pv.feel)}</p>`:''}
   <div class="vrow" id="vd${ii}">${verdictHTML(s,it,sid)}</div>
   ${sets}<button class="adds" data-a="addSet" data-ii="${ii}">+ Série</button>
+  <input class="feel" data-in="feel" data-ii="${ii}" value="${esc(it.feel||'')}" placeholder="Ressenti : gêne à l’épaule, super sensations…" aria-label="Note de ressenti" autocomplete="off" enterkeyhint="done">
   <p class="last">${pv?`Dernière fois · ${esc(sdate(pv.date))} · ${lastTxt}`:'Pas encore d’historique sur cet exercice.'}</p></article>`;
 }
 
@@ -485,7 +522,7 @@ function vHist(){
     let up=0;for(const it of items){const pv=prevFor(s,it.exId,s.id);const v=verdict(topOf(it.sets),pv&&topOf(pv.sets));if(v&&v.k==='up')up++}
     const d=pd(s.date);
     return head+`<button class="hc" style="${cvar(s.tplId)}" data-a="openSes" data-id="${s.id}"><div class="day"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.',''))}</span></div><div class="bd"><h3>${esc(S.tpl[s.tplId]?.name||s.tplName||'Séance')}</h3><p>${items.length} exo${items.length>1?'s':''} · ${f(Math.round(vol))} kg${up?` · <span class="ups">▲ ${up}</span>`:''}</p></div>${IC.chev}</button>`}).join('')+'</div>';
-  h+=`<div class="gt" style="margin-top:28px">Sauvegarde</div><p class="mut" style="font-size:13px;margin:0 6px">Tout s’enregistre automatiquement${local?' sur cet appareil':''}. Gardez une copie de temps en temps.</p>
+  h+=`<div class="gt" style="margin-top:28px">Sauvegarde</div><p class="mut" style="font-size:13px;margin:0 6px">Tout s’enregistre automatiquement${local?' sur ce téléphone':''}. ${local?'Si vous supprimez l’appli ou changez de téléphone, seule une sauvegarde permet de tout récupérer. ':''}${lastBk()?'Dernière sauvegarde : '+esc(sdate(new Date(lastBk()).toISOString().slice(0,10)))+'.':'Aucune sauvegarde faite pour l’instant.'}</p>
   <div class="tools"><button class="btn sec" data-a="exportJson">Exporter JSON</button><button class="btn sec" data-a="exportCsv">Exporter CSV</button><label class="btn sec">Importer une sauvegarde<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`;
   return h;
 }
@@ -622,8 +659,14 @@ const A={
     $('#mOk').onclick=()=>{const on=new Set([...modal.querySelectorAll('.pl input:checked')].map(c=>c.value));closeModal();
       for(const [tid,t] of tpls){const has=(t.exIds||[]).includes(d.id),want=on.has(tid);if(has===want)continue;t.exIds=want?[...(t.exIds||[]),d.id]:t.exIds.filter(x=>x!==d.id);save('tpl',tid,0)}
       keep(()=>render());toast(on.size?'« '+name+' » ajouté à '+on.size+' séance'+(on.size>1?'s':''):'Retiré des séances')}},
+  swap(d){openSwap(+d.ii)},
+  rest(){startRest()},
+  restMinus(){rest.end-=15000;tick()},restPlus(){rest.end+=15000;rest.done=false;$('#rest').classList.remove('done');tick()},
+  restStop(){stopRest()},
+  restDur(){openModal(`<h3>Temps de repos</h3><p class="mut">Durée par défaut lancée après chaque série.</p><div class="durs">${[45,60,90,120,150,180,240,300].map(s=>`<button data-a="setDur" data-s="${s}" aria-pressed="${s===rest.dur}">${s<60?s+' s':Math.floor(s/60)+(s%60?':'+String(s%60).padStart(2,'0'):' min')}</button>`).join('')}</div><div class="mb" style="grid-template-columns:1fr"><button class="btn sec" id="mNo">Fermer</button></div>`);$('#mNo').onclick=()=>closeModal()},
+  setDur(d){rest.dur=+d.s;try{localStorage.setItem('muscu-rest',d.s)}catch(e){}closeModal();if(rest.end&&!rest.done){rest.end=Date.now()+rest.dur*1000;tick()}toast('Repos : '+fmtT(rest.dur))},
   per(d){view.per=d.p;try{localStorage.setItem('muscu-view',JSON.stringify(view))}catch(e){}render()},
-  exportJson(){deliver('carnet-muscu-'+today()+'.json',JSON.stringify({app:'carnet-muscu',version:1,exported:today(),exercises:S.ex,templates:S.tpl,sessions:S.ses},null,1),'application/json')},
+  async exportJson(){const ok=await deliver('carnet-muscu-'+today()+'.json',JSON.stringify({app:'carnet-muscu',version:1,exported:today(),exercises:S.ex,templates:S.tpl,sessions:S.ses},null,1),'application/json');if(ok){try{localStorage.setItem('muscu-backup',String(Date.now()))}catch(e){}keep(()=>render())}},
   exportCsv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const L=['date;seance;exercice;serie;palier;reps;poids_kg'];
     for(const s of sessionsDesc().reverse())for(const it of s.items||[])(it.sets||[]).forEach((st,si)=>st.forEach((p,pi)=>{if(vp(p))L.push([s.date,q(S.tpl[s.tplId]?.name||s.tplName),q(exName(it.exId,it.name)),si+1,pi+1,p.r,String(p.w).replace('.',',')].join(';'))}));
     deliver('carnet-muscu-'+today()+'.csv','\ufeff'+L.join('\n'),'text/csv')}
@@ -631,10 +674,76 @@ const A={
 function keep(fn){const y=shell.scrollTop;fn();shell.scrollTop=y}
 function focusIn(ii,si,pi){setTimeout(()=>{const i=app.querySelector(`input[data-in="r"][data-ii="${ii}"][data-si="${si}"][data-pi="${pi}"]`);i&&i.focus({preventScroll:false})},20)}
 async function deliver(name,text,mime){
-  try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:name,data:text,mimeType:mime});toast('Fichier enregistré');return}}catch(e){if(e&&/cancel|declin|abort/i.test(String(e.code||e.message)))return}
+  if(window.claude){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:text,mimeType:mime});toast('Fichier enregistré');return true}}catch(e){if(e&&/cancel|declin|abort/i.test(String(e.code||e.message)))return false}}
+  else{
+    const file=new File([text],name,{type:mime});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});toast('Sauvegarde envoyée');return true}catch(e){if(e&&e.name==='AbortError')return false}}
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Fichier téléchargé');return true}catch(e){}
+  }
   openModal(`<h3>Copier</h3><p class="mut" style="font-size:14px">Le téléchargement n’est pas disponible ici : copiez ce contenu et gardez-le dans un fichier.</p><textarea class="note" id="cp" readonly style="min-height:180px;font-size:12px;background:var(--s2)">${esc(text)}</textarea><div class="mb"><button class="btn sec" id="mNo">Fermer</button><button class="btn" id="mOk">Copier</button></div>`);
   $('#mNo').onclick=()=>closeModal();$('#mOk').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Copié')}catch(e){$('#cp').select();toast('Sélectionnez et copiez le texte')}};
+  return false;
 }
+const lastBk=()=>{try{return +(localStorage.getItem('muscu-backup')||0)}catch(e){return 0}};
+
+/* ---------- Remplacer un exercice ---------- */
+function openSwap(ii){
+  const s=S.ses[view.id],it=s.items[ii],orig=it.from||it.exId,on=exName(orig,it.fromName);
+  const subs=Object.entries(S.ex[orig]?.subs||{}).filter(([x])=>S.ex[x]&&x!==it.exId).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const list=Object.entries(S.ex).filter(([x])=>x!==it.exId&&x!==orig);
+  const grpOf=S.ex[orig]?.group;
+  const body=[grpOf,...GROUPS.filter(g=>g!==grpOf)].filter(Boolean).map(g=>{const rows=list.filter(([,e])=>(e.group||'Autre')===g).sort((a,b)=>a[1].name.localeCompare(b[1].name,'fr'));if(!rows.length)return'';return `<div class="pg"><h4>${g}</h4>${rows.map(([x,e])=>`<button class="opt" data-name="${esc(e.name.toLowerCase())}" data-pick="${esc(x)}">${esc(e.name)}</button>`).join('')}</div>`}).join('');
+  openModal(`<h3>Remplacer</h3><p class="mut" style="margin-bottom:12px">${esc(on)} n’est pas libre ? Choisissez quoi faire à la place, pour aujourd’hui seulement.</p>
+  ${it.from?`<div class="favs"><button class="fav" data-pick="${esc(orig)}">Revenir à ${esc(on)}<small>original</small></button></div>`:''}
+  ${subs.length?`<div class="h3s" style="margin:0 2px 8px">Vos remplaçants habituels</div><div class="favs">${subs.map(([x,n])=>`<button class="fav" data-pick="${esc(x)}">${esc(exName(x))}<small>${n} fois</small></button>`).join('')}</div>`:''}
+  <input class="search" id="ssearch" placeholder="Rechercher ou créer" autocomplete="off" style="background-color:var(--s2)">
+  <div class="crt" id="screate" hidden><button class="btn" id="snew" type="button" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button></div>
+  <div class="pl">${body||'<p class="mut" style="padding:16px;margin:0">Aucun autre exercice : tapez un nom ci-dessus pour en créer un.</p>'}</div>
+  <div class="mb" style="grid-template-columns:1fr"><button class="btn sec" id="mNo">Annuler</button></div>`);
+  const ss=$('#ssearch'),sc=$('#screate'),sn=$('#snew');
+  ss.addEventListener('input',()=>{const q=ss.value.trim().toLowerCase();
+    modal.querySelectorAll('.pl .opt').forEach(b=>b.hidden=!!q&&!b.dataset.name.includes(q));
+    modal.querySelectorAll('.pl .pg').forEach(g=>g.hidden=![...g.querySelectorAll('.opt')].some(b=>!b.hidden));
+    sc.hidden=!q||Object.values(S.ex).some(e=>e.name.toLowerCase()===q);sn.textContent='+ Créer « '+ss.value.trim()+' »'});
+  sn.onclick=()=>{const name=ss.value.trim();if(!name)return;const id=uid();S.ex[id]={name,group:grpOf||'Autre',createdAt:Date.now()};save('ex',id,0);closeModal();doSwap(ii,id)};
+  modal.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{closeModal();doSwap(ii,b.dataset.pick)});
+  $('#mNo').onclick=()=>closeModal();
+}
+async function doSwap(ii,nid){
+  const s=S.ses[view.id],it=s.items[ii],orig=it.from||it.exId;
+  if(topOf(it.sets)&&!await ask('Remplacer ?','Les séries déjà saisies pour '+exName(it.exId,it.name)+' seront effacées.','Remplacer',true))return;
+  if(nid===orig){delete it.from;delete it.fromName}
+  else{it.from=orig;it.fromName=exName(orig,it.fromName||it.name);
+    const e=S.ex[orig];if(e){S.ex[orig]={...e,subs:{...(e.subs||{}),[nid]:((e.subs||{})[nid]||0)+1}};save('ex',orig,0)}}
+  it.exId=nid;it.name=exName(nid);it.sets=freshSets(s,nid,view.id);
+  save('ses',view.id,0);keep(()=>render());toast(nid===orig?'Exercice d’origine rétabli':'Remplacé par '+exName(nid));
+}
+
+/* ---------- Minuteur de repos ---------- */
+const rest={dur:90,end:0,iv:null,done:false,doneAt:0};
+try{const v=+localStorage.getItem('muscu-rest');if(v)rest.dur=v}catch(e){}
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let actx=null;
+function unlockAudio(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio,true);
+function beep(){try{if(!actx)return;const t0=actx.currentTime;[0,.28,.56].forEach((dt,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=i===2?1320:880;g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.25,t0+dt+.01);g.gain.exponentialRampToValueAtTime(.001,t0+dt+.22);o.connect(g).connect(actx.destination);o.start(t0+dt);o.stop(t0+dt+.24)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([250,120,250,120,400])}catch(e){}}
+function startRest(){unlockAudio();rest.end=Date.now()+rest.dur*1000;rest.done=false;const el=$('#rest');el.classList.remove('done');el.hidden=false;clearInterval(rest.iv);rest.iv=setInterval(tick,250);tick()}
+function stopRest(){clearInterval(rest.iv);rest.iv=null;rest.end=0;rest.done=false;const el=$('#rest');el.hidden=true;el.classList.remove('done')}
+function tick(){
+  const el=$('#rest');if(!rest.end)return;
+  const left=(rest.end-Date.now())/1000;
+  if(left<=0&&!rest.done){rest.done=true;rest.doneAt=Date.now();beep();el.classList.add('done')}
+  if(rest.done){const over=(Date.now()-rest.end)/1000;if(over>120){stopRest();return}
+    el.innerHTML=`<div class="row"><button class="lbl" data-a="restStop"><b>C’EST REPARTI</b><small>+${fmtT(over)}</small></button><button class="rb" data-a="restPlus">+15 s</button><button class="rb" data-a="restStop" aria-label="Fermer">OK</button></div>`;return}
+  const pct=Math.min(100,100*(1-left/rest.dur));
+  el.innerHTML=`<div class="rbar" style="width:${pct}%"></div><div class="row"><button class="lbl" data-a="restDur" aria-label="Changer la durée"><b>${fmtT(left)}</b><small>repos · ${fmtT(rest.dur)}</small></button><button class="rb" data-a="restMinus">−15</button><button class="rb" data-a="restPlus">+15</button><button class="rb" data-a="restStop" aria-label="Arrêter">${IC.x.replace('<svg','<svg width="18" height="18" style="vertical-align:middle"')}</button></div>`;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rest.end)tick()});
+const restStarted=new Set();
+document.addEventListener('change',e=>{const t=e.target;if(!/^[rw]$/.test(t.dataset?.in||'')||view.v!=='session')return;
+  const s=S.ses[view.id],st=s?.items[+t.dataset.ii]?.sets[+t.dataset.si];if(!st)return;
+  const key=view.id+'|'+t.dataset.ii+'|'+t.dataset.si+'|'+st.length;
+  if(+t.dataset.pi===st.length-1&&st.every(vp)&&!restStarted.has(key)){restStarted.add(key);startRest()}});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const fn=A[b.dataset.a];if(fn){e.preventDefault();fn(b.dataset,b)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='addex')return;e.preventDefault();const n=$('#exname').value.trim();if(!n)return;
@@ -647,12 +756,13 @@ document.addEventListener('input',e=>{
   const s=S.ses[view.id];if(!s)return;
   if(k==='sdate'){if(t.value){s.date=t.value;save('ses',view.id,0);keep(()=>render())}return}
   if(k==='note'){s.note=t.value;save('ses',view.id,800);return}
+  if(k==='feel'){const it=s.items[+t.dataset.ii];if(it){it.feel=t.value;save('ses',view.id,800)}return}
   if(k==='r'||k==='w'){const it=s.items[+t.dataset.ii],p=it?.sets[+t.dataset.si]?.[+t.dataset.pi];if(!p)return;
     p[k]=k==='r'?(num(t.value)==null?null:Math.round(num(t.value))):num(t.value);save('ses',view.id,800);
     const v=$('#vd'+t.dataset.ii);if(v)v.innerHTML=verdictHTML(s,it,view.id);
     const pr=app.querySelector('.prog b');if(pr)pr.textContent=s.items.filter(x=>topOf(x.sets)).length+'/'+s.items.length}
 });
-document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!t.dataset||!/^[rw]$/.test(t.dataset.in||''))return;e.preventDefault();const all=[...app.querySelectorAll('input[data-in=r],input[data-in=w]')];const n=all[all.indexOf(t)+1];n?n.focus():t.blur()});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.in==='feel'){e.preventDefault();t.blur();return}if(e.key!=='Enter'||!t.dataset||!/^[rw]$/.test(t.dataset.in||''))return;e.preventDefault();const all=[...app.querySelectorAll('input[data-in=r],input[data-in=w]')];const n=all[all.indexOf(t)+1];n?n.focus():t.blur()});
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='pex'){view.ex=t.value;try{localStorage.setItem('muscu-view',JSON.stringify(view))}catch(x){}render();return}
